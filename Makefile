@@ -1,16 +1,16 @@
 # $NetBSD$
 
-BUTTERY_VERSION?= 0.0.0-git
-PKGNAME=          buttery-${BUTTERY_VERSION}
-CATEGORIES=       graphics
-MASTER_SITES=     # none
-MAINTAINER=       n4jm4@pm.me
-HOMEPAGE=         https://github.com/mcandre/buttery
-COMMENT=          a video editor with manual motion smoothing
-LICENSE=          0BSD
-USE_TOOLS+=       git go
-NO_CHECKSUM=      yes
-WRKSRC=           ${WRKDIR}/buttery
+BUTTERY_VERSION?=  0.0.0-git
+PKGNAME=           buttery-${BUTTERY_VERSION}
+CATEGORIES=        graphics
+MASTER_SITES=      # none
+MAINTAINER=        n4jm4@pm.me
+HOMEPAGE=          https://github.com/mcandre/buttery
+COMMENT=           Video and GIF editor with manual motion smoothing
+LICENSE=           0BSD
+USE_TOOLS+=        git go
+NO_CHECKSUM=       yes
+WRKSRC=            ${WRKDIR}/buttery
 
 do-fetch:
 	${RUN} ${MKDIR} ${WRKDIR} && \
