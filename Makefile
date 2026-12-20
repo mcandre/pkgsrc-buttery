@@ -22,11 +22,11 @@ do-fetch:
 
 do-build:
 	${RUN} cd ${WRKSRC} && \
-		${SETENV} ${MAKE_ENV} CGO_ENABLED=0 go build -trimpath -o ${WRKDIR}/buttery ./cmd/buttery
+		${SETENV} ${MAKE_ENV} CGO_ENABLED=0 go build -trimpath -o ${WRKDIR}/buttery.bin ./cmd/buttery
 
 do-install:
 	${RUN} ${INSTALL_PROGRAM_DIR} ${DESTDIR}${PREFIX}/bin && \
-		${INSTALL_PROGRAM} ${WRKDIR}/buttery ${DESTDIR}${PREFIX}/bin/buttery
+		${INSTALL_PROGRAM} ${WRKDIR}/buttery.bin ${DESTDIR}${PREFIX}/bin/buttery
 
 .include "../../lang/go/go-module.mk"
 .include "../../mk/bsd.pkg.mk"
