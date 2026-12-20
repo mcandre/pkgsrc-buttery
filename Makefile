@@ -22,7 +22,7 @@ do-fetch:
 
 do-build:
 	${RUN} cd ${WRKSRC} && \
-		${SETENV} ${MAKE_ENV} CGO_ENABLED=0 go build -trimpath -o ${WRKDIR}/buttery .
+		${SETENV} ${MAKE_ENV} CGO_ENABLED=0 go build -trimpath -o ${WRKDIR}/buttery cmd/buttery
 
 do-install:
 	${RUN} ${INSTALL_PROGRAM_DIR} ${DESTDIR}${PREFIX}/bin && \
