@@ -1,2 +1,3 @@
 @comment $NetBSD$
 bin/buttery
+man/man1/buttery.1
