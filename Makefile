@@ -1,16 +1,17 @@
 # $NetBSD$
 
-BUTTERY_VERSION?=  0.0.0-git
-PKGNAME=           buttery-${BUTTERY_VERSION}
-CATEGORIES=        graphics
-MASTER_SITES=      # none
-MAINTAINER=        n4jm4@pm.me
-HOMEPAGE=          https://github.com/mcandre/buttery
-COMMENT=           Video and GIF editor with manual motion smoothing
-LICENSE=           0BSD
-USE_TOOLS+=        git go
-NO_CHECKSUM=       yes
-WRKSRC=            ${WRKDIR}/buttery
+BUTTERY_VERSION?=   0.0.0-git
+PKGNAME=            buttery-${BUTTERY_VERSION}
+CATEGORIES=         graphics
+MASTER_SITES=       # none
+MAINTAINER=         n4jm4@pm.me
+HOMEPAGE=           https://github.com/mcandre/buttery
+COMMENT=            Video and GIF editor with manual motion smoothing
+LICENSE=            0BSD
+USE_TOOLS+=         git go
+NO_CHECKSUM=        yes
+WRKSRC=             ${WRKDIR}/buttery
+INSTALLATION_DIRS+= bin ${PKGMANDIR}/man1
 
 do-fetch:
 	${RUN} ${MKDIR} ${WRKDIR} && \
@@ -26,7 +27,9 @@ do-build:
 
 do-install:
 	${RUN} ${INSTALL_PROGRAM_DIR} ${DESTDIR}${PREFIX}/bin && \
-		${INSTALL_PROGRAM} ${WRKDIR}/buttery.bin ${DESTDIR}${PREFIX}/bin/buttery
+		${INSTALL_PROGRAM} ${WRKDIR}/buttery.bin ${DESTDIR}${PREFIX}/bin/buttery && \
+		${INSTALL_MAN_DIR} ${DESTDIR}${PREFIX}/${PKGMANDIR}/man1 && \
+		${INSTALL_MAN} ${WRKSRC}/man/man1/buttery.1 ${DESTDIR}${PREFIX}/${PKGMANDIR}/man1/buttery.1
 
 .include "../../lang/go/go-module.mk"
 .include "../../mk/bsd.pkg.mk"
